@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TP JavaScript - Manipulation du DOM</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #fff;
+            color: #333;
+        }
+        h1 { text-align: center; }
+        .exercice {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .exercice h2 { color: #2c3e50; }
+        .demo {
+            background: #f9f9f9;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 12px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+        h3.titre-code {
+            font-size: 14px;
+            color: #555;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+        button {
+            padding: 6px 12px;
+            margin: 3px;
+            cursor: pointer;
+            border: 1px solid #999;
+            background: #eee;
+            border-radius: 3px;
+        }
+        button:hover { background: #ddd; }
+        input, select {
+            padding: 5px;
+            margin: 3px;
+            border: 1px solid #999;
+            border-radius: 3px;
+        }
+        .item { padding: 5px; margin: 3px 0; }
+        .colored { background: yellow; }
+        .styled {
+            color: white;
+            background: blue;
+            padding: 8px;
+            border-radius: 3px;
+        }
+        .color-box {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            margin: 3px;
+            cursor: pointer;
+            border: 1px solid #333;
+        }
+        #zone6 {
+            height: 100px;
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+        }
+        #compteur {
+            font-size: 40px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .positif { color: green; }
+        .negatif { color: red; }
+        .tab-btn {
+            background: #ddd;
+            border: none;
+            padding: 8px 15px;
+        }
+        .tab-btn.actif { background: #2c3e50; color: white; }
+        .contenu { display: none; padding: 10px; border: 1px solid #ccc; }
+        .contenu.actif { display: block; }
+    </style>
+</head>
+<body>
+
+<h1>TP JavaScript - Manipulation du DOM</h1>
+
+<!-- Exercice 1 -->
+<div class="exercice">
+    <h2>Exercice 1 : Changer le texte</h2>
+    <div class="demo">
+        <p id="texte1">Texte original</p>
+        <button onclick="changerTexte()">Changer le texte</button>
+    </div>
+    <h3 class="titre-code">Code :</h3>
+<pre>function changerTexte() {
+    document.querySelector("#texte1").innerText = "Le texte a été modifié !";
+}</pre>
+</div>
+
+<!-- Exercice 2 -->
+<div class="exercice">
+    <h2>Exercice 2 : Changer la couleur</h2>
+    <div class="demo">
+        <h3 id="titre2">Je suis un titre</h3>
+        <button onclick="changerCouleur('red')">Rouge</button>
+        <button onclick="changerCouleur('green')">Vert</button>
+        <button onclick="changerCouleur('blue')">Bleu</button>
+    </div>
+    <h3 class="titre-code">Code :</h3>
+<pre>function changerCouleur(couleur) {
+    document.querySelector("#titre2").style.color = couleur;
+}</pre>
+</div>
+
+<!-- Exercice 3 -->
+<div class="exercice">
+    <h2>Exercice 3 : Ajouter du HTML</h2>
+    <div class="demo">
+        <div id="zone3"></div>
+        <button onclick="ajouterContenu()">Ajouter du contenu</button>
+        <button onclick="effacer()">Effacer</button>
+    </div>
+    <h3 class="titre-code">Code :</h3>
+<pre>function ajouterContenu() {
+    document.querySelector("#zone3").innerHTML = "&lt;h4&gt;Nouveau titre&lt;/h4&gt;&lt;p&gt;Voici un paragraphe ajouté avec innerHTML.&lt;/p&gt;";
+}
+function effacer() {
+    document.querySelector("#zone3").innerHTML = "";
+}</pre>
+</div>
+
+<!-- Exercice 4 -->
+<div class="exercice">
+    <h2>Exercice 4 : Ajouter et enlever des classes</h2>
+    <div class="demo">
+        <p id="para4">Je suis un paragraphe normal</p>
+        <button onclick="ajouterStyle()">Ajouter style</button>
+        <button onclick="enleverStyle()">Enlever style</button>
+        <button onclick="basculerStyle()">Basculer style</button>
+    </div>
+    <h3 class="titre-code">Code :</h3>
+<pre>function ajouterStyle() {
+    document.querySelector("#para4").classList.add("styled");
+}
+function enleverStyle() {
+    document.querySelector("#para4").classList.remove("styled");
+}
+function basculerStyle() {
+    document.querySelector("#para4").classList.toggle("styled");
+}</pre>
+</div>
+
+<!-- Exercice 5 -->
+<div class="exercice">
+    <h2>Exercice 5 : Modifier plusieurs éléments</h2>
+    <div class="demo">
+        <p class="item">Item 1</p>
+        <p class="item">Item 2</p>
+        <p class="item">Item 3</p>
+        <p class="item">Item 4</p>
+        <button onclick="colorierTous()">Colorier tous</button>
+        <button onclick="numeroter()">Numéroter</button>
+    </div>
+    <h3 class="titre-code">Code :</h3>
+<pre>function colorierTous() {
+    const items = document.querySelectorAll(".item");
+    for (let i = 0; i &lt; items.length; i++) {
+        items[i].classList.add("colored");
+    }
+}
+function numeroter() {
+    const items = document.querySelectorAll(".item");
+    for (let i = 0; i &lt; items.length; i++) {
+        items[i].innerText = (i + 1) + ". " + items[i].innerText;
+    }
+}</pre>
+</div>
+
+<!-- Exercice 6 -->
+<div class="exercice">
+    <h2>Exercice 6 : Sélecteur de couleur</h2>
+    <div class="demo">
+        <div id="zone6"></div>
+        <div class="color-box" style="background:red" onclick="changerFond('red')"></div>
+        <div class="color-box" style="background:green" onclick="changerFond('green')"></div>
+        <div class="color-box" style="background:blue" onclick="changerFond('blue')"></div>
+        <div class="color-box" style="background:yellow" onclick="changerFond('yellow')"></div>
+        <div class="color-box" style="background:orange" onclick="changerFond('orange')"></div>
+        <br>
+        <button onclick="reinitialiser()">Réinitialiser</button>
+    </div>
+    <h3 class="titre-code">Code :</h3>
+<pre>function changerFond(couleur) {
+    document.querySelector("#zone6").style.background = couleur;
+}
+function reinitialiser() {
+    document.querySelector("#zone6").style.background = "";
+}</pre>
+</div>
+
+<!-- Exercice 7 -->
+<div class="exercice">
+    <h2>Exercice 7 : Formulaire dynamique</h2>
+    <div class="demo">
+        <input type="text" id="nom" placeholder="Votre nom" oninput="afficher()">
+        <select id="couleur" onchange="afficher()">
+            <option value="">Choisir une couleur</option>
+            <option value="red">Rouge</option>
+            <option value="green">Vert</option>
+            <option value="blue">Bleu</option>
+        </select>
+        <p id="resultat">Votre nom apparaîtra ici</p>
+    </div>
+    <h3 class="titre-code">Code :</h3>
+<pre>function afficher() {
+    const nom = document.querySelector("#nom").value;
+    const couleur = document.querySelector("#couleur").value;
+    const resultat = document.querySelector("#resultat");
+    resultat.innerText = nom || "Votre nom apparaîtra ici";
+    resultat.style.color = couleur;
+}</pre>
+</div>
+
+<!-- Exercice 8 -->
+<div class="exercice">
+    <h2>Exercice 8 : Liste TODO</h2>
+    <div class="demo">
+        <input type="text" id="tache" placeholder="Nouvelle tâche">
+        <button onclick="ajouterTache()">Ajouter</button>
+        <button onclick="toutEffacer()">Tout effacer</button>
+        <ul id="liste"></ul>
+    </div>
+    <h3 class="titre-code">Code :</h3>
+<pre>function ajouterTache() {
+    const input = document.querySelector("#tache");
+    const liste = document.querySelector("#liste");
+    if (input.value !== "") {
+        liste.innerHTML += "&lt;li&gt;" + input.value + "&lt;/li&gt;";
+        input.value = "";
+    }
+}
+function toutEffacer() {
+    document.querySelector("#liste").innerHTML = "";
+}</pre>
+</div>
+
+<!-- Exercice 9 -->
+<div class="exercice">
+    <h2>Exercice 9 : Compteur avec conditions</h2>
+    <div class="demo">
+        <p id="compteur">0</p>
+        <button onclick="plusUn()">+1</button>
+        <button onclick="moinsUn()">-1</button>
+        <button onclick="reset()">Reset</button>
+        <p>Rouge si négatif, vert si positif, noir si zéro</p>
+    </div>
+    <h3 class="titre-code">Code :</h3>
+<pre>let compteur = 0;
+function plusUn() {
+    compteur++;
+    majCompteur();
+}
+function moinsUn() {
+    compteur--;
+    majCompteur();
+}
+function reset() {
+    compteur = 0;
+    majCompteur();
+}
+function majCompteur() {
+    const c = document.querySelector("#compteur");
+    c.innerText = compteur;
+    c.classList.remove("positif", "negatif");
+    if (compteur &gt; 0) c.classList.add("positif");
+    else if (compteur &lt; 0) c.classList.add("negatif");
+}</pre>
+</div>
+
+<!-- Exercice 10 -->
+<div class="exercice">
+    <h2>Exercice 10 : Onglets</h2>
+    <div class="demo">
+        <button class="tab-btn actif" onclick="ouvrirOnglet(1)">Onglet 1</button>
+        <button class="tab-btn" onclick="ouvrirOnglet(2)">Onglet 2</button>
+        <button class="tab-btn" onclick="ouvrirOnglet(3)">Onglet 3</button>
+
+        <div class="contenu actif" id="onglet1">
+            <h4>Contenu de l'onglet 1</h4>
+            <p>Lorem ipsum dolor sit amet.</p>
+        </div>
+        <div class="contenu" id="onglet2">
+            <h4>Contenu de l'onglet 2</h4>
+            <p>Texte du deuxième onglet.</p>
+        </div>
+        <div class="contenu" id="onglet3">
+            <h4>Contenu de l'onglet 3</h4>
+            <p>Texte du troisième onglet.</p>
+        </div>
+    </div>
+    <h3 class="titre-code">Code :</h3>
+<pre>function ouvrirOnglet(num) {
+    const boutons = document.querySelectorAll(".tab-btn");
+    const contenus = document.querySelectorAll(".contenu");
+    for (let i = 0; i &lt; boutons.length; i++) {
+        boutons[i].classList.remove("actif");
+        contenus[i].classList.remove("actif");
+    }
+    boutons[num - 1].classList.add("actif");
+    document.querySelector("#onglet" + num).classList.add("actif");
+}</pre>
+</div>
+
+<script>
+    // Exercice 1
+    function changerTexte() {
+        document.querySelector("#texte1").innerText = "Le texte a été modifié !";
+    }
+
+    // Exercice 2
+    function changerCouleur(couleur) {
+        document.querySelector("#titre2").style.color = couleur;
+    }
+
+    // Exercice 3
+    function ajouterContenu() {
+        document.querySelector("#zone3").innerHTML = "<h4>Nouveau titre</h4><p>Voici un paragraphe ajouté avec innerHTML.</p>";
+    }
+    function effacer() {
+        document.querySelector("#zone3").innerHTML = "";
+    }
+
+    // Exercice 4
+    function ajouterStyle() {
+        document.querySelector("#para4").classList.add("styled");
+    }
+    function enleverStyle() {
+        document.querySelector("#para4").classList.remove("styled");
+    }
+    function basculerStyle() {
+        document.querySelector("#para4").classList.toggle("styled");
+    }
+
+    // Exercice 5
+    function colorierTous() {
+        const items = document.querySelectorAll(".item");
+        for (let i = 0; i < items.length; i++) {
+            items[i].classList.add("colored");
+        }
+    }
+    function numeroter() {
+        const items = document.querySelectorAll(".item");
+        for (let i = 0; i < items.length; i++) {
+            items[i].innerText = (i + 1) + ". " + items[i].innerText;
+        }
+    }
+
+    // Exercice 6
+    function changerFond(couleur) {
+        document.querySelector("#zone6").style.background = couleur;
+    }
+    function reinitialiser() {
+        document.querySelector("#zone6").style.background = "";
+    }
+
+    // Exercice 7
+    function afficher() {
+        const nom = document.querySelector("#nom").value;
+        const couleur = document.querySelector("#couleur").value;
+        const resultat = document.querySelector("#resultat");
+        resultat.innerText = nom || "Votre nom apparaîtra ici";
+        resultat.style.color = couleur;
+    }
+
+    // Exercice 8
+    function ajouterTache() {
+        const input = document.querySelector("#tache");
+        const liste = document.querySelector("#liste");
+        if (input.value !== "") {
+            liste.innerHTML += "<li>" + input.value + "</li>";
+            input.value = "";
+        }
+    }
+    function toutEffacer() {
+        document.querySelector("#liste").innerHTML = "";
+    }
+
+    // Exercice 9
+    let compteur = 0;
+    function plusUn() {
+        compteur++;
+        majCompteur();
+    }
+    function moinsUn() {
+        compteur--;
+        majCompteur();
+    }
+    function reset() {
+        compteur = 0;
+        majCompteur();
+    }
+    function majCompteur() {
+        const c = document.querySelector("#compteur");
+        c.innerText = compteur;
+        c.classList.remove("positif", "negatif");
+        if (compteur > 0) c.classList.add("positif");
+        else if (compteur < 0) c.classList.add("negatif");
+    }
+
+    // Exercice 10
+    function ouvrirOnglet(num) {
+        const boutons = document.querySelectorAll(".tab-btn");
+        const contenus = document.querySelectorAll(".contenu");
+        for (let i = 0; i < boutons.length; i++) {
+            boutons[i].classList.remove("actif");
+            contenus[i].classList.remove("actif");
+        }
+        boutons[num - 1].classList.add("actif");
+        document.querySelector("#onglet" + num).classList.add("actif");
+    }
+</script>
+
+</body>
+</html>
